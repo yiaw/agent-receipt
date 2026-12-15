@@ -16,15 +16,55 @@
 </head>
 <body>
 <h1>Periksa Receipt Kerja Agen</h1>
-<p>Tempel satu receipt JSON di bawah ini. Pemeriksaan jalan sepenuhnya di
+<p>Belum punya receipt? Klik <strong>Muat contoh sah</strong>, lalu
+<strong>Periksa</strong>. Sesudah itu klik <strong>Ubah marker diam-diam</strong>
+dan periksa lagi, biar kelihatan perubahan sekecil itu pun ketahuan.
+Atau tempel receipt JSON kamu sendiri. Pemeriksaan jalan sepenuhnya di
 browser kamu, tanpa server: hash receipt dihitung ulang dari isinya dan
 dibandingkan. Kalo isinya pernah diubah, hashnya tidak akan cocok.
 Tanda tangan HMAC tidak diperiksa di sini karena kuncinya rahasia,
 periksa itu lewat CLI <code>agent-receipt verify</code>.</p>
 <textarea id="receipt" placeholder='{"schema_version": "1", ...}'></textarea>
-<p><button id="cek">Periksa</button></p>
+<p>
+  <button id="contoh">Muat contoh sah</button>
+  <button id="ubah">Ubah marker diam-diam</button>
+  <button id="cek">Periksa</button>
+</p>
 <div id="hasil"></div>
 <script>
+// Contoh fiktif yang sama dengan examples/receipt-contoh.json.
+const CONTOH = {
+  "schema_version": "1",
+  "receipt_id": "00000000-0000-4000-8000-000000000001",
+  "sequence": 1,
+  "agent_id": "agen-contoh",
+  "task_id": "riset-harga-contoh",
+  "marker": "CONTOH-0001",
+  "brief_hash": "04f2749b20a724df1a86a437df8d503cc491c96aaf9f458d49a39b438ae12b44",
+  "result_hash": "8973593901541fc7c63532350d41e8a90d57ce3249cf31f06813537c6f0fe8d8",
+  "evidence": [
+    { "type": "link", "value": "https://example.com/sumber-contoh" },
+    { "type": "note", "value": "contoh fiktif untuk dokumentasi" }
+  ],
+  "status": "success",
+  "created_at": "2026-12-07T00:00:00+00:00",
+  "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "receipt_hash": "a8a19e8298c36ed99b6bed6f31beeac174499aca0798d5302ba29d021237ffea",
+  "signature": "3cbcc2078b677df44d058f50031c3c38f1277929142d474e553cb790ac900065"
+};
+document.getElementById("contoh").addEventListener("click", () => {
+  document.getElementById("receipt").value = JSON.stringify(CONTOH, null, 2);
+});
+document.getElementById("ubah").addEventListener("click", () => {
+  const area = document.getElementById("receipt");
+  try {
+    const receipt = JSON.parse(area.value);
+    receipt.marker = String(receipt.marker || "") + "-DIUBAH";
+    area.value = JSON.stringify(receipt, null, 2);
+  } catch (e) {
+    area.value = JSON.stringify({ ...CONTOH, marker: CONTOH.marker + "-DIUBAH" }, null, 2);
+  }
+});
 function canonical(obj) {
   if (obj === null || typeof obj !== "object") return JSON.stringify(obj);
   if (Array.isArray(obj)) return "[" + obj.map(canonical).join(",") + "]";
@@ -56,16 +96,23 @@ document.getElementById("cek").addEventListener("click", async () => {
   if (receipt.status === "success" && (!receipt.evidence || receipt.evidence.length === 0))
     problems.push("Status success tapi tidak ada bukti.");
   if (!receipt.marker) problems.push("Marker kesegaran kosong.");
+  // Isi receipt adalah data tak tepercaya: tampilkan sebagai teks, bukan HTML.
+  box.replaceChildren();
+  const judul = document.createElement("strong");
+  const rincian = document.createElement("div");
   if (problems.length === 0) {
     box.className = "sah";
-    box.innerHTML = "<strong>SAH.</strong> Isi receipt utuh sejak dibuat.<br>" +
+    judul.textContent = "SAH. Isi receipt utuh sejak dibuat.";
+    rincian.textContent =
       "Agen: " + receipt.agent_id + " | Tugas: " + receipt.task_id +
       " | Marker: " + receipt.marker + " | Status: " + receipt.status +
-      "<br>Hash: <code>" + computed + "</code>";
+      " | Hash: " + computed;
   } else {
     box.className = "rusak";
-    box.innerHTML = "<strong>TIDAK SAH.</strong><br>" + problems.join("<br>");
+    judul.textContent = "TIDAK SAH.";
+    rincian.textContent = problems.join(" ");
   }
+  box.append(judul, rincian);
 });
 </script>
 </body>

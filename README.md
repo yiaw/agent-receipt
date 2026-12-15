@@ -101,8 +101,10 @@ print(ar.verify_receipt(receipt, key="kunci-rahasia"))  # [] berarti sah
 print(ar.audit_chain([receipt], key="kunci-rahasia")["ok"])
 ```
 
-Ada juga demo halaman statis di `demo/index.html`: tempel receipt,
-browser menghitung ulang hashnya tanpa server.
+Ada juga demo halaman statis di `demo/index.html`, bisa dicoba tanpa
+punya receipt dulu: klik "Muat contoh sah" lalu "Periksa", sesudah itu
+klik "Ubah marker diam-diam" dan periksa lagi buat lihat perubahan kecil
+pun ketahuan. Browser menghitung ulang hashnya tanpa server.
 
 Skema lengkap dan batas jujurnya ada di [docs/SCHEMA.md](docs/SCHEMA.md).
 Contoh receipt dan rantai fiktif berlabel contoh ada di `examples/`.

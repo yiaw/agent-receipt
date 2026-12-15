@@ -221,5 +221,22 @@ class TestRantaiNyata(unittest.TestCase):
         self.assertEqual(audit["total"], 2)
 
 
+class TestDemoBrowser(unittest.TestCase):
+    def test_contoh_di_demo_sama_dengan_file_contoh_dan_sah(self):
+        # Tombol "Muat contoh sah" di demo harus memuat receipt yang
+        # hashnya benar-benar cocok, bukan contoh basi yang langsung gagal.
+        import re
+        root = Path(__file__).resolve().parent.parent
+        html = (root / "demo" / "index.html").read_text(encoding="utf-8")
+        cocok = re.search(r"const CONTOH = (\{.*?\n\});", html, re.S)
+        self.assertIsNotNone(cocok)
+        dari_demo = json.loads(cocok.group(1))
+        dari_file = json.loads(
+            (root / "examples" / "receipt-contoh.json").read_text(encoding="utf-8"))
+        self.assertEqual(dari_demo, dari_file)
+        self.assertEqual(ar.compute_receipt_hash(dari_demo),
+                         dari_demo["receipt_hash"])
+
+
 if __name__ == "__main__":
     unittest.main()
