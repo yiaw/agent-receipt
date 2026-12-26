@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-receipt"
+version = "0.1.0"
+description = "Verifiable work receipts for AI agents: brief hash, freshness marker, result hash, evidence, hash chain, HMAC. Zero-dependency Python."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["ai-agents", "provenance", "receipts", "hmac", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/yiaw/agent-receipt"
+Issues = "https://github.com/yiaw/agent-receipt/issues"
+
+[project.scripts]
+agent-receipt = "agent_receipt:main"
+
+[tool.setuptools]
+py-modules = ["agent_receipt"]

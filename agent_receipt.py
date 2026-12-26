@@ -232,33 +232,33 @@ def get_key(args) -> str | None:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="agent-receipt",
-        description="Tanda terima kerja agen AI yang bisa diverifikasi.")
+        description="Verifiable work receipts for AI agents.")
     parser.add_argument("--version", action="version",
                         version=f"agent-receipt {VERSION}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("init", help="siapkan folder penyimpanan rantai")
+    p = sub.add_parser("init", help="prepare the receipt chain store")
     p.add_argument("--store", default=".agent-receipt")
 
-    p = sub.add_parser("add", help="buat receipt baru dan sambung ke rantai")
+    p = sub.add_parser("add", help="create a receipt and append it to the chain")
     p.add_argument("--store", default=".agent-receipt")
     p.add_argument("--agent", required=True)
     p.add_argument("--task", required=True)
-    p.add_argument("--marker", required=True, help="marker kesegaran unik tugas ini")
-    p.add_argument("--brief", required=True, help="teks brief, atau @file")
-    p.add_argument("--result", required=True, help="teks hasil, atau @file")
+    p.add_argument("--marker", required=True, help="unique freshness marker for this task")
+    p.add_argument("--brief", required=True, help="brief text, or @file")
+    p.add_argument("--result", required=True, help="result text, or @file")
     p.add_argument("--status", default="success", choices=STATUSES)
     p.add_argument("--evidence-link", action="append", default=[])
     p.add_argument("--evidence-file", action="append", default=[])
     p.add_argument("--evidence-note", action="append", default=[])
 
-    p = sub.add_parser("verify", help="verifikasi satu file receipt json")
+    p = sub.add_parser("verify", help="verify one receipt JSON file")
     p.add_argument("file")
 
-    p = sub.add_parser("audit", help="audit seluruh rantai")
+    p = sub.add_parser("audit", help="audit the whole chain")
     p.add_argument("--store", default=".agent-receipt")
 
-    p = sub.add_parser("export", help="ekspor laporan audit")
+    p = sub.add_parser("export", help="export the audit report")
     p.add_argument("--store", default=".agent-receipt")
     p.add_argument("--format", choices=("json", "markdown"), default="markdown")
     p.add_argument("--out", default=None)

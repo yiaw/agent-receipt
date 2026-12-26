@@ -6,6 +6,13 @@ Verifiable work receipts for AI agents: bind the brief, a freshness marker, the 
 
 ![License MIT](https://img.shields.io/badge/license-MIT-green) ![Python](https://img.shields.io/badge/python-stdlib-blue)
 
+## Install
+
+```bash
+pip install git+https://github.com/yiaw/agent-receipt
+agent-receipt --help
+```
+
 ## Why
 
 Agent work is hard to prove. Results go stale and get reused, completion gets claimed without evidence, and work logs can be edited afterwards. A receipt binds what was asked, what was produced, and the evidence, in an order that cannot be quietly rearranged.
