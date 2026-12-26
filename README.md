@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="Logo agent-receipt" width="96"></p>
+
 # agent-receipt
 
 Tanda terima kerja agen AI yang bisa diverifikasi pihak ketiga, tanpa
