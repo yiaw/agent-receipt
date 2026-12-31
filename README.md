@@ -39,6 +39,15 @@ python3 -c "import json, agent_receipt as ar; print(ar.audit_chain(json.load(ope
 # {'ok': True, 'total': 2, 'problems': [], ...}
 ```
 
+Anchor the chain head in a timestamped public place (a release note, an issue, a post) so anyone can later prove this exact chain already existed then, even without holding the HMAC key. The standalone example re-checks every receipt hash, the sequence, the links, and marker uniqueness before anchoring, and refuses an invalid chain:
+
+```bash
+python3 examples/anchor_head.py examples/rantai-nyata-2026-12-12.json --format markdown
+python3 examples/anchor_head.py .agent-receipt   # a store directory works too
+```
+
+Anchoring proves existence at publication time; it does not by itself prove the HMAC signatures, which need the owner's key to check.
+
 ## How it works
 
 Each receipt hashes the brief and result, carries a single-use marker, and links to the previous receipt hash. The CLI rejects reused markers; `audit_chain` re-verifies the whole chain.

@@ -2,6 +2,14 @@
 
 ## Belum dirilis
 
+- Contoh penjangkaran kepala rantai `examples/anchor_head.py`:
+  alat mandiri stdlib yang memeriksa ulang hash tiap receipt,
+  sequence, tautan `previous_hash`, dan marker dobel dari skema
+  tertulis, lalu mencetak catatan jangkar JSON/Markdown untuk
+  diterbitkan di tempat publik bertanggal. Rantai tidak sah
+  ditolak, bukan dijangkar. Batas jujur: jangkar membuktikan
+  rantai sudah ada saat diterbitkan, bukan keabsahan tanda
+  tangan HMAC yang butuh kunci pemilik.
 - Contoh semenit `examples/cerita-basi.py`: hasil lama yang dipakai
   ulang ketahuan dari marker dobel, jalan benar dengan marker baru,
   dan isi receipt yang diubah diam-diam. Marker didokumentasikan
